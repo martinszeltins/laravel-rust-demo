@@ -1,0 +1,39 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Rust compilation artifacts
+target/
+
+# Database files
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Laravel storage
+/app/storage/logs/
+/app/storage/framework/
+
+# Vite build artifacts
+/app/public/build/
+/app/public/hot
+
+# Temporary dependency backups
+/app/.node_modules-backup/
+/app/.target-backup/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.swp

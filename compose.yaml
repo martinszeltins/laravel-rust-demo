@@ -1,0 +1,23 @@
+name: laravel-rust
+
+services:
+    laravel-rust-app:
+        container_name: laravel-rust-app
+        build:
+            context: .
+            dockerfile: Dockerfile
+        working_dir: /workspace
+        volumes:
+            - ./app:/workspace
+            - node_modules:/workspace/node_modules
+            - target:/workspace/target
+        ports:
+            - "38471:8000"
+            - "38472:5173"
+        command: sleep infinity
+
+volumes:
+    node_modules:
+        name: laravel-rust-node-modules
+    target:
+        name: laravel-rust-target

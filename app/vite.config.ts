@@ -1,0 +1,47 @@
+import inertia from '@inertiajs/vite';
+import tailwindcss from '@tailwindcss/vite';
+import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
+import react from '@vitejs/plugin-react';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig, lazyPlugins } from 'vite-plus';
+
+export default defineConfig({
+    lint: {
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
+        options: { denyWarnings: true, typeAware: true, typeCheck: true },
+    },
+    fmt: {
+        printWidth: 120,
+        tabWidth: 4,
+        singleQuote: true,
+        ignorePatterns: ['**/*.md', 'resources/views/**'],
+    },
+    plugins: lazyPlugins(() => [
+        laravel({
+            input: 'resources/js/app.tsx',
+            refresh: ['resources/views/**'],
+            // The Rust server uses HTTP by default.
+            detectTls: false,
+        }),
+        inertia(),
+        react(),
+        tailwindcss(),
+        wgslVitePlugin(),
+    ]),
+    server: {
+        host: '0.0.0.0',
+        port: 5173,
+        strictPort: true,
+        origin: 'http://localhost:38472',
+        cors: {
+            origin: 'http://localhost:38471',
+        },
+        hmr: {
+            host: 'localhost',
+            clientPort: 38472,
+        },
+        watch: {
+            ignored: ['**/storage/**', '**/target/**'],
+        },
+    },
+});
